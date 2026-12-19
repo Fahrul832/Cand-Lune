@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="id">
   <head>
+    <!-- ===== GOOGLE TAG — tempel tepat setelah <head> ===== -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-NT25478Z"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
@@ -24,7 +36,6 @@
       rel="stylesheet"
     />
     <style>
-      /* ===== TOKEN — CALM: ivory hangat · karamel · madu redup ===== */
       :root {
         --bg: #faf7f1;
         --bg2: #f4efe6;
@@ -188,8 +199,7 @@
       .usulan > *,
       .a-step > *,
       .c-item > *,
-      .hero-grid > *,
-      .stats-in > * {
+      .hero-grid > * {
         min-width: 0;
       }
       .eyebrow {
@@ -547,11 +557,10 @@
       .subnav-in {
         display: flex;
         gap: 26px;
-        max-width: 1280px;
+        max-width: 100%;
         margin: 0 auto;
         padding: 0 24px;
         overflow-x: auto;
-        max-width: 100%;
         -webkit-overflow-scrolling: touch;
       }
       .subnav a {
@@ -3202,6 +3211,16 @@
     </style>
   </head>
   <body>
+    <!-- ===== GOOGLE TAG (noscript) — tepat setelah <body> ===== -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-NT25478Z"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+
     <a class="skip" href="#main">Lewati ke konten</a>
 
     <header class="site-head" id="siteHead">
@@ -3422,7 +3441,6 @@
     </aside>
 
     <main id="main">
-      <!-- ============ BERANDA ============ -->
       <section class="page" id="page-beranda" style="padding: 0">
         <div class="hero">
           <div class="hero-grid">
@@ -3728,7 +3746,6 @@
         </section>
       </section>
 
-      <!-- ============ PRODUK ============ -->
       <section class="page" id="page-produk" style="padding: 0 0 64px">
         <div class="container">
           <nav class="crumbs">
@@ -3811,7 +3828,6 @@
         style="padding: 0 0 64px"
       ></section>
 
-      <!-- ============ PESANAN ============ -->
       <section class="page" id="page-pesanan" style="padding: 0 0 64px">
         <div class="container">
           <nav class="crumbs">
@@ -3866,7 +3882,6 @@
         </div>
       </section>
 
-      <!-- ============ KOMUNITAS ============ -->
       <section class="page" id="page-komunitas" style="padding: 0 0 64px">
         <div class="container">
           <nav class="crumbs">
@@ -4011,7 +4026,6 @@
         </div>
       </section>
 
-      <!-- ============ TENTANG ============ -->
       <section class="page" id="page-tentang" style="padding: 0 0 64px">
         <div class="container">
           <nav class="crumbs">
@@ -4109,7 +4123,6 @@
         </div>
       </section>
 
-      <!-- ============ KONTAK ============ -->
       <section class="page" id="page-kontak" style="padding: 0 0 64px">
         <div class="container">
           <nav class="crumbs">
@@ -5260,7 +5273,6 @@
           "Tampak Styling",
         ];
 
-        /* ---------- SVG ART ---------- */
         function defsFor(u, A) {
           A = A || {};
           return (
@@ -5489,7 +5501,6 @@
           );
         }
 
-        /* ---------- STORE ---------- */
         var state = {
           filter: "all",
           ship: "all",
@@ -7125,6 +7136,110 @@
         renderTeaser();
         route();
         refreshReveal();
+      })();
+    </script>
+
+    <!-- ===== PELACAKAN ANALYTICS — sebelum </body> ===== -->
+    <script>
+      (function () {
+        if (typeof window.gtag !== "function") return;
+        function num(t) {
+          return parseFloat(String(t || "0").replace(/[^\d]/g, "")) || 0;
+        }
+        function pv() {
+          gtag("event", "page_view", {
+            page_title: document.title,
+            page_location: location.href,
+            page_path: "/" + (location.hash || "#beranda").replace("#", ""),
+          });
+        }
+        window.addEventListener("hashchange", function () {
+          setTimeout(pv, 60);
+        });
+        function item(card) {
+          return {
+            item_id: card.dataset.id,
+            item_name: (card.querySelector("h3") || {}).textContent || "",
+            price: num((card.querySelector(".p-price") || {}).textContent),
+          };
+        }
+        document.addEventListener(
+          "click",
+          function (e) {
+            var qa = e.target.closest(".quick-add");
+            if (qa) {
+              var it = item(qa.closest(".p-card"));
+              gtag("event", "add_to_cart", {
+                currency: "IDR",
+                value: it.price,
+                items: [it],
+              });
+              return;
+            }
+            if (e.target.closest("#dAdd")) {
+              var n =
+                (document.querySelector(".d-info h1") || {}).textContent || "";
+              var p = num(
+                (document.querySelector("#dPrice") || {}).textContent,
+              );
+              gtag("event", "add_to_cart", {
+                currency: "IDR",
+                value: p,
+                items: [{ item_name: n, price: p }],
+              });
+              return;
+            }
+            var co = e.target.closest("#checkoutBtn");
+            if (co && !co.disabled) {
+              gtag("event", "begin_checkout", {
+                currency: "IDR",
+                value: num(
+                  (document.querySelector("#sumTotal") || {}).textContent,
+                ),
+              });
+              return;
+            }
+            if (e.target.closest('a[href*="wa.me"]')) {
+              gtag("event", "generate_lead", { method: "whatsapp" });
+              return;
+            }
+            if (e.target.closest("[data-vote]")) {
+              gtag("event", "vote");
+              return;
+            }
+            if (e.target.closest("[data-like]")) {
+              gtag("event", "like");
+              return;
+            }
+          },
+          true,
+        );
+        document.addEventListener(
+          "submit",
+          function (e) {
+            if (e.target.id === "contactForm")
+              gtag("event", "generate_lead", { method: "form_kontak" });
+            if (e.target.id === "commentForm") gtag("event", "comment");
+            if (e.target.id === "usulanForm") gtag("event", "suggest");
+          },
+          true,
+        );
+        window.addEventListener("hashchange", function () {
+          var m = (location.hash || "").match(/^#produk\/(.+)$/);
+          if (m)
+            setTimeout(function () {
+              gtag("event", "view_item", {
+                items: [
+                  {
+                    item_id: m[1],
+                    item_name:
+                      (document.querySelector(".d-info h1") || {})
+                        .textContent || m[1],
+                  },
+                ],
+              });
+            }, 60);
+        });
       })();
     </script>
   </body>
